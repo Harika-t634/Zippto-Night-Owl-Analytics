@@ -4,7 +4,7 @@ Actual local HEAD verified: `d41b4079d741f393aca9828bd633bcbb63cadb56`.
 
 | Requirement | Status | Evidence | Remaining issue |
 |---|---|---|---|
-| M1 Data quality | PARTIAL | `data_quality_audit.py`, `reports/DATA_QUALITY_AUDIT_COUNTS.csv`, `reports/PHASE1_BEFORE_AFTER.csv`, `reports/PHASE1_DQ_DETAILS.md` | Full cleaning pipeline/refund-link/invalid-field reconciliation should be reviewed; 917 orphan customer rows are likely test rows but require explicit test-row overlap confirmation |
+| M1 Data quality | PARTIAL | `data_quality_audit.py`, `reports/DATA_QUALITY_AUDIT_COUNTS.csv`, `reports/PHASE1_BEFORE_AFTER.csv`, `reports/PHASE1_DQ_DETAILS.md` | 917 orphan customer rows were confirmed to overlap all 917 `is_test=true` rows; full cleaning pipeline/refund-link/invalid-field reconciliation should be reviewed |
 | M2 Unit economics | PARTIAL | `unit_economics.py`, `store_night_calendar.py`, `reports/STORE_NIGHT_RECONCILIATION.csv` | Independent SQL/Python full waterfall and zero-order-store-night reconciliation not fully automated |
 | M3 Twelve questions | PARTIAL | `final_answers.py`, `validate_12_sql_python.py`, `reports/12_QUESTIONS_VALIDATION.csv` | Covered rows pass; final executable SQL/Python completeness for all required answer fields needs final review |
 | M4 Experiment | PARTIAL | `experiment_analysis.py`, `experiment_extended.py`, `novelty_analysis.py` | Full confirmatory correction, longitudinal interaction and causal limitations need final sign-off |
