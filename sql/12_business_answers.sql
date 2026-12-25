@@ -56,7 +56,7 @@ m AS (
 SELECT CASE WHEN hour < 4 THEN 'night' ELSE 'day' END period,
        avg(pre_store_contribution - CASE WHEN hour < 4 THEN
          (SELECT count(*) FROM read_csv('stores.csv', header=true) WHERE night_enabled)
-         * 57 * 2300.0 / (SELECT count(*) FROM m WHERE hour < 4) ELSE 0 END) contribution_per_order
+         * 56 * 2300.0 / (SELECT count(*) FROM m WHERE hour < 4) ELSE 0 END) contribution_per_order
 FROM m GROUP BY 1;
 
 -- q7
@@ -73,7 +73,7 @@ m AS (
 )
 SELECT city, avg(pre_store_cm) - (
   (SELECT count(*) FROM read_csv('stores.csv', header=true) s
-   WHERE s.night_enabled AND s.city = m.city) * 57 * 2300.0
+   WHERE s.night_enabled AND s.city = m.city) * 56 * 2300.0
   / count(*)
 ) contribution_margin
 FROM m GROUP BY city ORDER BY contribution_margin LIMIT 1;

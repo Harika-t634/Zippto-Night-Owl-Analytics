@@ -8,7 +8,7 @@
 | 4 | Night/day average GMV | Night 475.075972 INR; day 575.300771 INR | `sql/12_business_answers.sql` q4 |
 | 5 | Night/day on-time percentage | Night 80.312170%; day 66.584016% | `sql/12_business_answers.sql` q5 |
 | 6 | Night/day contribution margin per order | Night -21.521775 INR; day 97.174278 INR | `sql/12_business_answers.sql` q6 |
-| 7 | City with most negative night contribution margin per order | Hyderabad | `sql/12_business_answers.sql` q7 |
+| 7 | City with most negative night contribution margin per order | Gurugram | `sql/12_business_answers.sql` q7 |
 | 8 | Night repeat rate | 85.715879% | `sql/12_business_answers.sql` q8 |
 | 9 | Refund rate night/day | Night 3.709518%; day 1.660034% | `sql/12_business_answers.sql` q9 |
 | 10 | Duplicate order rows removed | 3702 | `sql/12_business_answers.sql` q10 |
