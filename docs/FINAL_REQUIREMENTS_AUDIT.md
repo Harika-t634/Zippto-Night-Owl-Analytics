@@ -33,6 +33,7 @@ Audit basis: existing repository, raw dataset and current executable scripts on 
 - Bonuses: PARTIAL/NOT VERIFIED as implemented coverage is incomplete.
 - Public GitHub/dashboard/report: repository and pages opened; full post-change dashboard interaction and dedicated report hosting remain not verified.
 - 25 Dec public dashboard check: Streamlit URL returned "over capacity / resource limits"; public operational status is currently FAIL/NOT VERIFIED, not PASS.
+- External routing accepted: report link uses the public GitHub CFO_MEMO.pdf page; Streamlit resource-limit limitation is accepted rather than represented as resolved.
 
 ## Verified evidence already present
 - Raw `orders.csv`: 340,249 rows in current data profile.

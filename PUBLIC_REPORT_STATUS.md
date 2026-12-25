@@ -12,3 +12,8 @@ Streamlit: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.a
 
 ## Latest public check
 The repository remains public and the GitHub PDF page was opened. The public Streamlit URL was checked on 25 December 2026 and is currently in Streamlit's "over capacity / resource limits" state, so public dashboard availability is not currently verified as operational.
+
+## Accepted submission routing
+- Public report link: use the GitHub repository CFO_MEMO.pdf page.
+- GitHub Pages was configured but the expected site URL still returned 404 at verification time.
+- Streamlit Community Cloud: user accepted keeping the current Community Cloud deployment limitation.
