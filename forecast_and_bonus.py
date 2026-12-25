@@ -35,6 +35,16 @@ forecast = pd.DataFrame({
 })
 forecast.to_csv(REPORTS / "NIGHT_DEMAND_FORECAST.csv", index=False)
 
+# Simple 4-week future forecast using the most recent weekly observation.
+last_week = night_weekly.iloc[-1]
+future_index = pd.date_range(night_weekly.index[-1] + pd.offsets.Week(weekday=6), periods=4, freq="W-SUN")
+future = pd.DataFrame({
+    "forecast_week": future_index.astype(str),
+    "forecast_night_orders": [float(last_week)] * 4,
+    "method": "naive-last-observation",
+})
+future.to_csv(REPORTS / "NIGHT_DEMAND_FORECAST_4_WEEK.csv", index=False)
+
 # Bonus A: descriptive customer-level day activity for night versus no-night customers.
 customer_night = orders.groupby(["customer_id", "night"]).size().unstack(fill_value=0).reindex(columns=[False, True], fill_value=0)
 customer_night.columns = ["day_orders", "night_orders"]

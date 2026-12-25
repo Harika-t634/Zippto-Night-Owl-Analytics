@@ -1,0 +1,5 @@
+forecast_week,forecast_night_orders,method
+2026-11-29 00:00:00+05:30,3538.0,naive-last-observation
+2026-12-06 00:00:00+05:30,3538.0,naive-last-observation
+2026-12-13 00:00:00+05:30,3538.0,naive-last-observation
+2026-12-20 00:00:00+05:30,3538.0,naive-last-observation

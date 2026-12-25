@@ -22,18 +22,31 @@ since["night"] = since["hour"] < 4
 since = since.merge(rider, on="hour", how="left")
 since["net_revenue"] = cost["gross_margin_on_goods"] * (since["gmv"] - since["discount"]) + since["delivery_fee"]
 since["pre_fixed_contribution"] = since["net_revenue"] - since["rider_cost_per_order"] - cost["packaging_cost_per_order"]
+night_store_cost_per_order = int(pd.read_csv(BASE/"stores.csv")["night_enabled"].sum()) * 56 * cost["night_store_cost_per_store_per_night_inr"] / since["night"].sum()
+since["contribution"] = since["pre_fixed_contribution"]
+since.loc[since["night"], "contribution"] -= night_store_cost_per_order
 
 counts = since.groupby(["customer_id", "night"]).size().unstack(fill_value=0).reindex(columns=[False, True], fill_value=0)
 counts.columns = ["day_orders", "night_orders"]
-revenue = since.groupby("customer_id").agg(net_revenue=("net_revenue", "sum"), pre_fixed_contribution=("pre_fixed_contribution", "sum"))
+revenue = since.groupby("customer_id").agg(
+    net_revenue=("net_revenue", "sum"),
+    pre_fixed_contribution=("pre_fixed_contribution", "sum"),
+    contribution=("contribution", "sum"),
+)
 gmv = since.groupby("customer_id")["gmv"].sum()
 out = assigned.set_index("customer_id").join(counts).join(revenue).join(gmv.rename("gmv"))
-out = out.fillna({"day_orders":0, "night_orders":0, "net_revenue":0, "pre_fixed_contribution":0, "gmv":0})
+out = out.fillna({"day_orders":0, "night_orders":0, "net_revenue":0, "pre_fixed_contribution":0, "contribution":0, "gmv":0})
 out["overall_orders"] = out["day_orders"] + out["night_orders"]
 out["converted"] = out["overall_orders"] > 0
 
+refunds["created_at_ist"] = pd.to_datetime(refunds["created_at_ist"], utc=True).dt.tz_convert("Asia/Kolkata")
+refund_gmv = refunds[refunds["created_at_ist"] >= launch].groupby("customer_id")["gmv"].sum().abs()
+out = out.join(refund_gmv.rename("refund_gmv")).fillna({"refund_gmv":0})
+out["refund_rate_pct"] = out["refund_gmv"].where(out["gmv"]>0, 0) / out["gmv"].where(out["gmv"]>0, 1) * 100
+out["aov"] = out["gmv"] / out["overall_orders"].where(out["overall_orders"]>0, 1)
+
 rows = []
-for metric in ["converted", "overall_orders", "night_orders", "day_orders", "gmv", "net_revenue", "pre_fixed_contribution"]:
+for metric in ["converted", "overall_orders", "night_orders", "day_orders", "gmv", "net_revenue", "contribution", "aov", "refund_rate_pct"]:
     control = out.loc[out["experiment_group"]=="control", metric].astype(float)
     treatment = out.loc[out["experiment_group"]=="free_delivery", metric].astype(float)
     estimate = treatment.mean() - control.mean()

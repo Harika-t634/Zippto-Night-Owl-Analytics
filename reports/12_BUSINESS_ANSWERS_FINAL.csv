@@ -1,0 +1,13 @@
+question,business_question,answer,unit,sql_reference,validation_status
+1,Cleaned delivered orders (all 16 weeks),316981,orders,sql/12_business_answers.sql q1,PASS
+2,Net GMV by city since launch,"{'Bengaluru': {'net_gmv': 32119888.75, 'rank': 1}, 'Mumbai': {'net_gmv': 29161024.59, 'rank': 2}, 'Gurugram': {'net_gmv': 17013914.020000003, 'rank': 3}, 'Hyderabad': {'net_gmv': 16812980.89, 'rank': 4}}",INR/city; ranked,sql/12_business_answers.sql q2,PASS
+3,Night order share since launch,16.890390615106547,%,sql/12_business_answers.sql q3,PASS
+4,Average GMV night and day since launch,"{'False': np.float64(575.3007707278558), 'True': np.float64(475.07597246361996)}",INR/order,sql/12_business_answers.sql q4,PASS
+5,On-time percentage night and day since launch,"{'night': np.float64(80.31216985311659), 'day': np.float64(66.58401612378188)}",% eligible delivered orders,sql/12_business_answers.sql q5,PASS
+6,Contribution margin per order night and day,"{'night': np.float64(-21.52177451521658), 'day': np.float64(97.17427785265578)}",INR/order,sql/12_business_answers.sql q6,PASS
+7,City with most negative night contribution margin,Gurugram,city,sql/12_business_answers.sql q7,PASS
+8,Night repeat rate,85.71587867975022,%,sql/12_business_answers.sql q8,PASS
+9,Refund rate night and day,"{'night': np.float64(3.7095179174868034), 'day': np.float64(1.6600337818186433)}",% of GMV,sql/12_business_answers.sql q9,PASS
+10,Duplicate order rows removed,3702,rows,sql/12_business_answers.sql q10,PASS
+11,Raw rows with UTC timestamps,102224,rows,sql/12_business_answers.sql q11,PASS
+12,Night orders per assigned user and lift,"{'free_delivery': np.float64(0.74670584889563), 'control': np.float64(0.6501291742416994), 'lift_pct': np.float64(14.854997818945147)}",orders/user; %,sql/12_business_answers.sql q12,PASS

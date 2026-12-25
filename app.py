@@ -114,6 +114,7 @@ with (BASE / "cost_sheet.json").open() as f:
 rider_cost = pd.read_csv(BASE / "cost_rider_by_hour.csv")
 econ = filtered.merge(rider_cost, on="hour", how="left")
 econ["net_revenue"] = cost_sheet["gross_margin_on_goods"] * (econ["gmv"] - econ["discount"]) + econ["delivery_fee"]
+econ["packaging_cost"] = cost_sheet["packaging_cost_per_order"]
 econ["pre_fixed_contribution"] = econ["net_revenue"] - econ["rider_cost_per_order"] - cost_sheet["packaging_cost_per_order"]
 _all_orders = pd.read_csv(DATA / "cleaned_delivered_orders.csv")
 _all_orders["created_at_ist"] = pd.to_datetime(_all_orders["created_at_ist"], utc=True).dt.tz_convert("Asia/Kolkata")
@@ -189,6 +190,50 @@ st.plotly_chart(px.bar(experiment_chart, x="metric", y="estimate", color="group"
 weekly_exp = pd.read_csv(BASE / "reports" / "EXPERIMENT_WEEKLY.csv")
 st.plotly_chart(px.line(weekly_exp, x="week", y="night_orders_per_user", color="experiment_group", title="Weekly experiment night-order rate"), use_container_width=True)
 
+on_time_segment = (
+    filtered.assign(
+        on_time=lambda x: x["delivered_minutes"].notna()
+        & x["promised_minutes"].notna()
+        & (x["delivered_minutes"] <= x["promised_minutes"])
+    ).groupby("night", as_index=False)
+    .agg(on_time_pct=("on_time", "mean"))
+)
+on_time_segment["segment"] = on_time_segment["night"].map({True: "Night", False: "Day"})
+on_time_segment["on_time_pct"] *= 100
+st.plotly_chart(px.bar(on_time_segment, x="segment", y="on_time_pct", title="On-time delivery comparison"), use_container_width=True)
+
+repeat_customer = (
+    filtered[filtered["night"]]
+    .groupby("customer_id")
+    .size()
+    .rename("night_orders")
+    .reset_index()
+)
+repeat_customer["repeat_segment"] = repeat_customer["night_orders"].ge(2).map({True: "2+ night orders", False: "1 night order"})
+repeat_chart = repeat_customer.groupby("repeat_segment", as_index=False).size().rename(columns={"size": "customers"})
+st.plotly_chart(px.bar(repeat_chart, x="repeat_segment", y="customers", title="Night repeat customer analysis"), use_container_width=True)
+
+waterfall = go.Figure(go.Waterfall(
+    orientation="v",
+    x=["GMV", "Discount impact", "Net revenue", "Rider", "Packaging", "Contribution"],
+    y=[
+        gmv,
+        -filtered["discount"].sum(),
+        econ["net_revenue"].sum(),
+        -econ["rider_cost_per_order"].sum(),
+        -econ["packaging_cost"].sum(),
+        econ["contribution"].sum(),
+    ],
+    measure=["relative", "relative", "total", "relative", "relative", "total"],
+))
+waterfall.update_layout(title="Revenue-to-margin waterfall")
+st.plotly_chart(waterfall, use_container_width=True)
+
+store_nights = pd.read_csv(BASE / "reports" / "STORE_NIGHT_CALENDAR.csv")
+store_nights["night_date"] = pd.to_datetime(store_nights["night_date"], utc=True)
+store_nights_chart = store_nights.groupby("night_order_count", as_index=False).size().rename(columns={"size": "store_nights"})
+st.plotly_chart(px.bar(store_nights_chart, x="night_order_count", y="store_nights", title="Store-night cost analysis (including zero-order nights)"), use_container_width=True)
+
 st.subheader("Underlying filtered records")
 st.dataframe(filtered.head(500), use_container_width=True)
 st.download_button(
@@ -210,12 +255,18 @@ question = st.selectbox(
 if question == "Which city loses the most money at night?":
     economics = pd.read_csv(BASE / "reports" / "UNIT_ECONOMICS_BY_NIGHT_CITY.csv")
     night_city = economics.sort_values("contribution_per_order").iloc[0]
+    st.caption("Logic: join night orders to rider cost, apply net-revenue and packaging rules, allocate store-night cost, then minimum by city.")
+    st.code("night_city = unit_economics_night.groupby('city')['contribution_per_order'].mean().idxmin()", language="python")
     st.write(f"{night_city['city']}: contribution per order ₹{night_city['contribution_per_order']:,.2f}")
 elif question == "What is the night order share?":
+    st.caption("Logic: night 00:00–03:59 IST; divide night delivered orders by all filtered delivered orders.")
+    st.code("100 * filtered_orders['hour'].lt(4).mean()", language="python")
     st.write(f"{100 * filtered['night'].mean():.2f}% of filtered delivered orders")
 else:
     experiment = pd.read_csv(BASE / "reports" / "EXPERIMENT_RESULTS.csv")
     row = experiment.loc[experiment["metric"] == "night_orders"].iloc[0]
+    st.caption("Logic: assigned-user denominator; total eligible night orders divided by all assigned users in group.")
+    st.code("free_night_per_user / control_night_per_user - 1", language="python")
     st.write(
         f"Control {row['control_estimate']:.6f}; free delivery {row['treatment_estimate']:.6f}; "
         f"relative lift {row['relative_lift_pct']:.2f}%."
