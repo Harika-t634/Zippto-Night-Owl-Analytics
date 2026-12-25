@@ -1,0 +1,9 @@
+issue,rows_affected,identification_rule,treatment
+raw_order_rows,340249,source,none
+duplicate_excess_order_ids,3702,keep first order_id,audit and remove excess
+test_rows,917,is_test=true,exclude
+UTC_raw_rows,102224,created_at ends Z,convert UTC to IST
+refund_rows,10128,status=REFUNDED,retain separate negative transactions
+orphan_customer_ids,917,customer_id not in customers,exclude or investigate
+orphan_store_ids,0,store_id not in stores,exclude or investigate
+orphan_rider_ids,0,rider_id not in riders,exclude or investigate

@@ -22,6 +22,17 @@ Audit basis: existing repository, raw dataset and current executable scripts on 
 | Public dashboard | Public app opens and works | Public Streamlit URL exists | Fresh public interaction/runtime verification required | NOT VERIFIED |
 | Public report | Public report link opens | GitHub PDF page exists | Public report accessibility and memo numbers require fresh verification | NOT VERIFIED |
 
+## 2026-12-25 continuation status
+- M1: PARTIAL; raw data-quality counts and FK/orphan checks are generated in `data_quality_audit.py`, but final cleaning audit reconciliation remains not fully independently executed.
+- M2: PARTIAL; store-night calendar and reconciliation implemented, city/overall fixed-cost review present.
+- M3: NOT VERIFIED in full; final 12-answer generator exists and covered reconciliation passed, but complete executable SQL/Python parity for all 12 remains pending.
+- M4: PARTIAL; extended outcomes and novelty interaction added, with limitations documented.
+- M5: NOT VERIFIED for complete public 16-view/filter/drill-down acceptance; public load and default KPIs observed.
+- M6: PARTIAL; local PDF is 1 page and required sections are present; exact number reconciliation and dedicated public report remain pending.
+- M7: PASS for the documented genuine timezone limitation.
+- Bonuses: PARTIAL/NOT VERIFIED as implemented coverage is incomplete.
+- Public GitHub/dashboard/report: repository and pages opened; full post-change dashboard interaction and dedicated report hosting remain not verified.
+
 ## Verified evidence already present
 - Raw `orders.csv`: 340,249 rows in current data profile.
 - 102,224 raw rows end in Z.

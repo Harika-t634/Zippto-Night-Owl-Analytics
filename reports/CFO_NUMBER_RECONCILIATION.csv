@@ -1,0 +1,4 @@
+finding,actual,memo_contains,within_memo_precision
+night_cm_per_order,-21.52177451521658,True,True
+day_cm_per_order,97.17427785265578,True,True
+experiment_lift,14.85499781894516,True,True
