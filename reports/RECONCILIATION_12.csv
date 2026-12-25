@@ -1,0 +1,17 @@
+check,python_value,reference_value,passed
+q1_delivered_all_period,316981.0,316981.0,True
+q3_night_share_pct,16.890390615106547,16.890391,True
+q4_night_aov,475.07597246361996,475.075972,True
+q4_day_aov,575.3007707278558,575.300771,True
+q5_night_on_time_pct,80.31216985311659,80.31217,True
+q5_day_on_time_pct,66.58401612378188,66.584016,True
+q8_night_repeat_rate_pct,85.71587867975022,85.715879,True
+q9_night_refund_rate_pct,3.7095179174868034,3.709518,True
+q9_day_refund_rate_pct,1.6600337818186433,1.660034,True
+q10_duplicate_excess_rows,3702.0,3702.0,True
+q11_utc_rows,102224.0,102224.0,True
+q12_control_night_per_user,0.6501291742416994,0.6501291742416994,True
+q12_free_night_per_user,0.74670584889563,0.74670584889563,True
+q12_lift_pct,14.854997818945147,14.854997818945147,True
+store_night_calendar_reconciliation,896.0,896.0,True
+night_store_cost_per_order,70.23140101557442,70.23140101557442,True

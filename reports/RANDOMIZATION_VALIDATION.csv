@@ -1,0 +1,2 @@
+assigned_users,control_users,free_delivery_users,duplicate_assignments,missing_assignments,city_chi2_p_value,pre_period_orders_control_mean,pre_period_orders_free_delivery_mean,pre_period_orders_welch_p_value
+42000,20902,21098,0,0,0.4924894781041237,3.4141230504257964,3.40757417764717,0.8256813902954211

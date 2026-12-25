@@ -1,0 +1,13 @@
+question,metric,answer,query_reference
+1,Delivered orders after cleaning (all 16 weeks),316981,sql/12_business_answers.sql#q1
+2,Net GMV by city since launch,"[{'city': 'Bengaluru', 'delivered_gmv': 32768928.7, 'refund_gmv': -649039.95, 'net_gmv': 32119888.75, 'rank': 1}, {'city': 'Mumbai', 'delivered_gmv': 29750190.0, 'refund_gmv': -589165.41, 'net_gmv': 29161024.59, 'rank': 2}, {'city': 'Gurugram', 'delivered_gmv': 17351666.92, 'refund_gmv': -337752.9, 'net_gmv': 17013914.020000003, 'rank': 3}, {'city': 'Hyderabad', 'delivered_gmv': 17133019.82, 'refund_gmv': -320038.93, 'net_gmv': 16812980.89, 'rank': 4}]",sql/12_business_answers.sql#q2
+3,Night-order share since launch (%),16.890391,sql/12_business_answers.sql#q3
+4,Average GMV night/day since launch,"{'day': 575.300771, 'night': 475.075972}",sql/12_business_answers.sql#q4
+5,On-time % night/day since launch,"{'day': 66.584016, 'night': 80.31217}",sql/12_business_answers.sql#q5
+6,Contribution margin per order night/day since launch,"{'day': 97.174278, 'night': -21.521775}",sql/12_business_answers.sql#q6
+7,City with most negative night contribution margin,Hyderabad,sql/12_business_answers.sql#q7
+8,Night repeat rate since launch (%),85.715879,sql/12_business_answers.sql#q8
+9,Refund rate night/day since launch (%),"{'night': np.float64(3.7095179174868034), 'day': np.float64(1.6600337818186433)}",sql/12_business_answers.sql#q9
+10,Duplicate order rows removed,3702,sql/12_business_answers.sql#q10
+11,Raw rows with UTC timestamps,102224,sql/12_business_answers.sql#q11
+12,Night orders per assigned user and lift,"{'free_delivery': np.float64(0.74670584889563), 'control': np.float64(0.6501291742416994), 'lift_pct': np.float64(14.854997818945147)}",sql/12_business_answers.sql#q12
