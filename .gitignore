@@ -1,15 +1,6 @@
 .venv/
 __pycache__/
 data/raw/
-data/processed/
-orders.csv
-customers.csv
-riders.csv
-stores.csv
-experiment_assignment.csv
-cost_rider_by_hour.csv
-cost_sheet.json
-questions.md
 .pytest_cache/
 *.duckdb
 *.log
