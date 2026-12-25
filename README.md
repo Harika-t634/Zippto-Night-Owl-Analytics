@@ -42,7 +42,11 @@ Night is 00:00-03:59 IST. Net GMV is delivered GMV plus negative refund GMV. Net
 Actual rerun findings include night contribution margin of -₹21.52 per order versus ₹97.17 day, 14.855% free-delivery night-order lift, and 85.72% night repeat rate. Fixed-cost allocation assumptions and experiment limitations remain important.
 
 ## Limitations
-Public GitHub/deployment links require GitHub authentication and an external host. No live public dashboard or report URL is claimed. Forecasting uses limited post-launch history and should not be interpreted as high-confidence.
+Public links should be used only after live verification. Forecasting uses limited post-launch history and should not be interpreted as high-confidence.
 
 ## Public GitHub
-After assessment unlock, create a public repository, add source/processed/licensed data as appropriate, commit and push, and then add the Streamlit Community Cloud URL and public report URL. Do not commit secrets or unnecessarily sensitive personal data.
+Repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics
+
+Dashboard: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
+
+The public deployment and repository should be re-verified after changes. Do not commit secrets or unnecessarily sensitive personal data.
