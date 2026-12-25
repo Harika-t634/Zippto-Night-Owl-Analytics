@@ -9,3 +9,6 @@ Repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics
 PDF: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf
 
 Streamlit: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
+
+## Latest public check
+The repository remains public and the GitHub PDF page was opened. The public Streamlit URL was checked on 25 December 2026 and is currently in Streamlit's "over capacity / resource limits" state, so public dashboard availability is not currently verified as operational.

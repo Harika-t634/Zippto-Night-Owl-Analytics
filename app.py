@@ -12,7 +12,11 @@ DATA = BASE / "data" / "processed"
 
 @st.cache_data
 def load_orders():
-    orders = pd.read_csv(DATA / "cleaned_delivered_orders.csv")
+    usecols = [
+        "order_id","customer_id","store_id","city","created_at_ist","status","gmv","discount",
+        "delivery_fee","promised_minutes","delivered_minutes","is_test"
+    ]
+    orders = pd.read_csv(DATA / "cleaned_delivered_orders.csv", usecols=lambda c: c in usecols)
     orders["created_at_ist"] = pd.to_datetime(orders["created_at_ist"], utc=True).dt.tz_convert("Asia/Kolkata")
     orders["week"] = orders["created_at_ist"].dt.to_period("W-SUN").astype(str)
     orders["hour"] = orders["created_at_ist"].dt.hour
@@ -26,7 +30,9 @@ def load_orders():
 
 @st.cache_data
 def load_refunds():
+    usecols = ["order_id","customer_id","store_id","city","created_at_ist","status","gmv","hour","is_night"]
     refunds = pd.read_csv(DATA / "cleaned_refunds.csv")
+    refunds = refunds[[c for c in usecols if c in refunds.columns]]
     refunds["created_at_ist"] = pd.to_datetime(refunds["created_at_ist"], utc=True).dt.tz_convert("Asia/Kolkata")
     refunds["week"] = refunds["created_at_ist"].dt.to_period("W-SUN").astype(str)
     refunds["hour"] = refunds["created_at_ist"].dt.hour
