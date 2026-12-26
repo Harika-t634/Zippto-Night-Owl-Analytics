@@ -4,7 +4,7 @@ Status values: PASS (verified), PARTIAL (implemented but not fully exercised), N
 
 | Item | Implementation | Status | Evidence/limitation |
 |---|---|---|---|
-| City filter | `app.py` sidebar multiselect | PARTIAL | Public page exposes filter; final combined effect not independently recorded |
+| City filter | `app.py` sidebar multiselect | PASS (local browser) | Local default 173,726 orders changed to 58,749 for Bengaluru; GMV ₹97,003,805 changed to ₹32,768,929 |
 | Hour-band filter | `app.py` sidebar multiselect | PARTIAL | Implemented; public combined testing incomplete |
 | Week filter | `app.py` sidebar multiselect | PARTIAL | Implemented; public combined testing incomplete |
 | Experiment-group filter | `app.py` sidebar multiselect | PARTIAL | Implemented; public combined testing incomplete |
