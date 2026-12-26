@@ -1,4 +1,26 @@
-finding,actual,memo_contains,within_memo_precision
-night_cm_per_order,-21.52177451521658,True,True
-day_cm_per_order,97.17427785265578,True,True
-experiment_lift,14.85499781894516,True,True
+finding,actual,published_text,memo_contains,within_memo_precision
+night_cm_per_order,-21.52177451521658,-₹21.52,True,True
+day_cm_per_order,97.17427785265578,₹97.17,True,True
+night_total_contribution,-631513.4296000001,"-₹631,513",True,True
+night_repeat_rate_pct,85.71587867975022,85.72%,True,True
+hyderabad_night_cm_per_order,-52.143089191859296,-₹52.14,True,True
+night_gmv,13940154.26,"₹13,940,154",True,True
+night_net_revenue,3336581.5704,"₹3,336,582",True,True
+night_rider_cost,1701894.0,"₹1,701,894",True,True
+night_packaging_cost,205401.0,"₹205,401",True,True
+night_fixed_store_cost,2060800.0000000002,"₹2,060,800",True,True
+enabled_stores,16.0,16 enabled stores,True,True
+calendar_dates,56.0,56 calendar nights,True,True
+store_nights,896.0,896 store-nights,True,True
+fixed_cost_per_night_order,70.23140101557442,₹70.23/order,True,True
+zero_order_store_nights,0.0,zero such nights,True,True
+night_orders_per_user_control,0.6501291742416994,0.6501,True,True
+night_orders_per_user_free,0.74670584889563,0.7467,True,True
+night_orders_absolute_difference,0.0965766746539306,+0.0966 order/user,True,True
+night_order_lift_pct,14.85499781894516,14.855%,True,True
+night_order_ci_low,0.06465765413176931,+0.0647,True,True
+night_order_ci_high,0.12583847064097964,+0.1258,True,True
+night_order_raw_p,1.6609750493178342e-10,1.66e-10,True,True
+night_order_holm_p,1.4948775443860509e-09,1.49e-9,True,True
+control_assigned_users,20902.0,"20,902 control",True,True
+treatment_assigned_users,21098.0,"21,098 treatment",True,True

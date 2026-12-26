@@ -1,18 +1,15 @@
 # CFO decision memo
 
 ## Executive decision
-Do not expand the midnight-to-4 AM service unchanged. Use a 4-week constrained pilot limited to the strongest city/hour/store combinations, and require a fee or operating-cost intervention that raises night contribution margin toward ₹0 or above.
+Do not expand the midnight-to-4 AM service unchanged. Authorize a four-week, controlled pilot only in selected city/store/hour combinations, with a fee or operating-cost intervention and a gate of at least ₹0 contribution per night order before broader rollout.
 
-## Three strongest evidence points
-1. Night contribution margin per order was **-₹21.52**, versus **₹97.17** for day orders, under the stated cost allocation.
-2. The night repeat rate was **85.72%**, while Hyderabad was the worst city at **-₹52.14 contribution per night order** under city-specific store-night allocation.
-3. Free delivery increased night orders per assigned user to **0.746706** from **0.650129** control, a **14.855%** lift; the 95% bootstrap interval was **0.064658 to 0.125838**.
+## Three evidence-backed findings
+1. **Night economics are weaker:** contribution was **-₹21.52 per delivered order** at night versus **₹97.17 by day**. The night segment contributed **-₹631,513** in total after the stated fixed-cost allocation.
+2. **Results vary by customer and city:** night repeat rate was **85.72%**, but Hyderabad had the lowest city-specific night contribution at **-₹52.14 per order**. This city measure allocates its own 224 enabled store-nights over its 5,061 night orders.
+3. **Free delivery raised night ordering, not demonstrated profitability:** assigned users averaged **0.7467** night orders in free delivery versus **0.6501** in control, a **+0.0966 order/user** difference (**+14.855%**; user-level 95% bootstrap CI **+0.0647 to +0.1258**). There were 20,902 control and 21,098 treatment users; raw p = **1.66e-10**, Holm-adjusted p = **1.49e-9** across nine tested outcomes. This is evidence for the measured experiment window, not proof of durable retention or profitable expansion; contribution per assigned user was lower in treatment.
 
-## Financial implications
-Night service has demand and a service-quality advantage, but the current allocation produces a negative contribution of approximately **₹631,513** in total and **-₹21.52 per night order** since launch. Night store costs equal **₹2,060,800** across 896 enabled store-nights. Expansion should not proceed without a measured pricing or cost intervention.
+## Financial implications and assumptions
+Night service generated ₹13,940,154 GMV. Applying the supplied cost sheet gives ₹3,336,582 net revenue, less ₹1,701,894 rider cost, ₹205,401 packaging and ₹2,060,800 fixed night-store cost, for **-₹631,513 contribution**. Fixed cost is ₹2,300 × 16 enabled stores × 56 calendar nights = ₹2,060,800 across **896 store-nights**, divided across 29,343 delivered night orders (₹70.23/order). Zero-order store-nights remain in the denominator; the observed calendar had zero such nights. The cost-sheet net-revenue formula is 22% × (GMV − discounts) + delivery fees; refunds are reported separately and are not subtracted a second time in contribution.
 
-## Risks and uncertainties
-Experiment assignment is user-level, but the eight-week period cannot establish long-term retention or isolate novelty fully. Weekly lift declined from about 36.57% in week 1 to about -0.03% in week 8. Store-night allocation assumes 16 enabled stores operate across 56 launch-period nights, including store-nights with no delivered orders.
-
-## Recommended next action
-Run a measured 4-week pilot using a delivery-fee floor or revised rider/store operating model. Track night contribution per order and free/control night-order lift weekly. Do not expand Hyderabad or other negative city/hour combinations until pilot contribution reaches at least ₹0 per night order. Stop or contract any city/store/hour combination that remains negative after two review cycles.
+## Risks and recommended next action
+The pilot should test a delivery-fee floor or revised rider/store operating model, tracking contribution per night order, assigned-user order frequency and refunds weekly. Do not expand Hyderabad or any city/store/hour combination that remains contribution-negative after two review cycles. The experiment covers a limited window; weekly lift declines over time, and the treatment’s higher order frequency did not translate into higher contribution per assigned user. Fixed-cost allocation and future retention remain uncertain.

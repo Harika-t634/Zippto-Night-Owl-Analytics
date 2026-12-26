@@ -1,19 +1,17 @@
 # Public report status
 
-The public CFO PDF is available through the GitHub PDF file page, and the local PDF structure is verified as one page with required memo sections.
+Review date: 26 Dec 2026.
 
-A GitHub Pages report microsite is configured. Public GitHub PDF route is the verified report route; GitHub Pages browser reachability remains dependent on the external host and may require recheck.
+## Current source and routes
+- Landing-page report source: `docs/index.html`
+- Published PDFs and answer/validation copies: `docs/reports/`
+- Repository report files: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/tree/main/reports
+- Pages URL: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/
+- CFO PDF in repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf
+- Detailed report PDF in repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/DETAILED_ANALYTICAL_REPORT.pdf
+- Dashboard: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
 
-Repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics
+## Verification state
+The GitHub Pages landing page loaded during review but showed stale links and missing assets; the Pages-hosted CFO PDF URL returned 404. The source landing page and report copies were corrected in this update, but deployment and all public asset routes require a fresh post-push check. Do not describe the Pages report as verified working until that check succeeds.
 
-PDF: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf
-
-Streamlit: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
-
-## Latest public check
-The repository remains public and the GitHub PDF page was opened. Public Streamlit was observed operational and later showed default and combined-filter values. GitHub PDF route was opened as public.
-
-## Accepted submission routing
-- Public report link: GitHub repository CFO_MEMO.pdf page.
-- GitHub Pages public report URL: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/
-- Streamlit Community Cloud: public app was observed operational; remaining full 16-view/filter/drill-down acceptance is not complete.
+Repository-hosted PDF links are the fallback. Public dashboard availability can change; the URL is provided, but M5 remains **PARTIAL**. Selected filters have evidence, while all 16 views, every combined-filter/empty-state case, drill-downs and CSV downloads have not all been browser-tested.

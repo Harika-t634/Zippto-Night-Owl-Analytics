@@ -12,9 +12,8 @@ print({"pdf_bytes": len(data), "page_tree_counts": counts, "page_tokens": page_t
 memo = (base / "reports" / "CFO_MEMO.md").read_text()
 required = [
     "Executive decision",
-    "Three strongest evidence points",
-    "Financial implications",
-    "Risks and uncertainties",
-    "Recommended next action",
+    "Three evidence-backed findings",
+    "Financial implications and assumptions",
+    "Risks and recommended next action",
 ]
 print({"required_memo_sections_present": all(x in memo for x in required)})

@@ -1,6 +1,6 @@
 # Final submission status
 
-Final repository HEAD: `5979630a7700df23b7c708679bf81c9e5c24395c`.
+Status snapshot reviewed 26 Dec 2026. Use the repository commit history for the current revision; this document is not a fixed commit manifest.
 
 | Requirement | Status | Evidence | Remaining limitation |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Final repository HEAD: `5979630a7700df23b7c708679bf81c9e5c24395c`.
 ```
 
 ## Latest local test result
-17 tests passed.
+17 tests passed in 2.60 seconds on 26 Dec 2026.
 
 ## Local/public dashboard evidence
 - Public Streamlit default loaded and showed 173,726 delivered orders.
@@ -42,11 +42,10 @@ Final repository HEAD: `5979630a7700df23b7c708679bf81c9e5c24395c`.
 - Streamlit URL: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
 
 ## Public status
-- GitHub repository public.
-- CFO PDF GitHub page was previously opened.
-- Streamlit public app was observed operational with default 173,726 delivered orders and ₹97,003,805 GMV.
+- GitHub repository is the durable fallback for report artifacts; the repository-hosted CFO and detailed PDFs are linked above.
+- Public Streamlit was previously observed with default 173,726 delivered orders and ₹97,003,805 GMV; do not treat that observation as current uptime.
 - City and city+00-03 public filter values were previously observed.
-- GitHub Pages public report status remains separately unverified if the browser cannot reach the site; the GitHub CFO PDF route remains the verified report route.
+- During the 26 Dec 2026 presentation review, the GitHub Pages landing page showed stale/missing assets and its CFO PDF route returned 404. The report source has been corrected, but the Pages route must be rechecked after deployment.
 
 ## Key analytical decisions
 - Night: 00:00–03:59 IST.
@@ -58,7 +57,7 @@ Final repository HEAD: `5979630a7700df23b7c708679bf81c9e5c24395c`.
 
 ## Known limitations
 - Remaining full combined-filter, empty-state, complete 16-view, drill-down and CSV-download browser pass.
-- GitHub Pages and public Streamlit should be re-opened after the final commit.
+- GitHub Pages and public Streamlit should be re-opened after the final commit; Pages assets were not serving correctly during this review.
 - Bonus B retains limited holdout/uncertainty coverage.
 - Bonus C remains limited to three supported questions.
 - Do not claim 100% submission completeness.

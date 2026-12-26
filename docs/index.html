@@ -5,21 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zippto Night Owl — Public Report</title>
   <style>
-    body{font-family:Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#182230}
-    h1{margin-bottom:8px}.links a{display:inline-block;margin:8px 12px 8px 0;padding:10px 14px;background:#174ea6;color:white;text-decoration:none;border-radius:5px}
-    iframe{width:100%;height:800px;border:1px solid #ccd4df}
+    body{font-family:Arial,sans-serif;max-width:980px;margin:32px auto;padding:0 20px;color:#182230;line-height:1.5}
+    h1,h2{color:#17365d}h1{margin-bottom:4px}h2{margin-top:30px}
+    table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:.92rem}
+    th,td{border:1px solid #c8d1dc;padding:7px 9px;text-align:left;vertical-align:top}
+    th{background:#eef3f8}code{overflow-wrap:anywhere}
+    .links a{display:inline-block;margin:7px 10px 7px 0;padding:8px 11px;background:#174ea6;color:#fff;text-decoration:none;border-radius:4px}
+    .note{border-left:4px solid #b7791f;padding:8px 12px;background:#fff9e8}
   </style>
 </head>
 <body>
-  <h1>Zippto Night Owl Public Report</h1>
-  <p>Late-Night Delivery Profitability &amp; Customer Behaviour Intelligence</p>
+  <h1>Zippto Night Owl — Public Report</h1>
+  <p>Late-night delivery profitability and customer behaviour, based on the supplied 16-week dataset and final analytical outputs.</p>
   <div class="links">
-    <a href="reports/CFO_MEMO.pdf">CFO memo PDF</a>
-    <a href="reports/DETAILED_ANALYTICAL_REPORT.pdf">Detailed analytical report</a>
-    <a href="reports/12_BUSINESS_ANSWERS.md">12 business answers</a>
+    <a href="reports/CFO_MEMO.pdf">One-page CFO memo</a>
+    <a href="reports/DETAILED_ANALYTICAL_REPORT.pdf">Detailed analytical report PDF</a>
+    <a href="reports/12_BUSINESS_ANSWERS.md">All 12 business answers</a>
     <a href="reports/FINAL_VALIDATION_REPORT.md">Validation report</a>
+    <a href="https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/">Dashboard</a>
+    <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics">Source repository</a>
   </div>
-  <h2>CFO memo</h2>
-  <iframe src="reports/CFO_MEMO.pdf" title="CFO memo PDF"></iframe>
+
+  <h2>Executive summary</h2>
+  <p>Do not expand 00:00–03:59 IST service unchanged. Night contribution is <strong>-₹21.52 per delivered order</strong> versus <strong>₹97.17 by day</strong>, and the night segment contributed <strong>-₹631,513</strong> after fixed night-store cost. Free delivery raised observed night orders per assigned user, but contribution per assigned user was lower in treatment. Run a constrained four-week pilot with a fee or operating-cost intervention; require at least ₹0 contribution per night order before broader rollout.</p>
+  <p>Night is 00:00–03:59 IST. Legacy POS timestamps ending in Z are converted from UTC to Asia/Kolkata; app timestamps without a timezone are interpreted as IST-local.</p>
+
+  <h2>Population definition: 316,981 versus 173,726 orders</h2>
+  <p>The cleaned delivered-order file contains <strong>316,981</strong> all-period orders from <strong>3 Aug 2026 06:00 IST</strong> through <strong>22 Nov 2026 23:59 IST</strong>. The dashboard’s default <em>Since launch</em> toggle filters from <strong>28 Sep 2026 00:00 IST</strong> through the same last available timestamp, yielding <strong>173,726</strong> orders. The difference is <strong>143,255 pre-launch orders</strong>; these are distinct date populations, not different cleaning rules.</p>
+
+  <h2>Data-quality reconciliation</h2>
+  <table>
+    <thead><tr><th>Check / stage</th><th>Rows</th><th>Rule or interpretation</th></tr></thead>
+    <tbody>
+      <tr><td>Raw order rows</td><td>340,249</td><td>Rows in supplied source orders.</td></tr>
+      <tr><td>Duplicate excess removed</td><td>3,702</td><td>Keep first occurrence per <code>order_id</code>; excess rows audited.</td></tr>
+      <tr><td>Test rows</td><td>917</td><td>Identified by <code>is_test=true</code>; excluded from delivered-order analysis.</td></tr>
+      <tr><td>UTC/Z timestamp rows</td><td>102,224</td><td>Converted to Asia/Kolkata before deriving date/hour.</td></tr>
+      <tr><td>Refund rows</td><td>10,128</td><td>Status REFUNDED and negative GMV; all link to a source order using the <code>-R</code> suffix.</td></tr>
+      <tr><td>Cleaned delivered orders</td><td>316,981</td><td>Deduplicated, non-test, status DELIVERED; all-period population.</td></tr>
+    </tbody>
+  </table>
+  <p>Audit categories can overlap and are not additive. A negative transaction alone is not classified as a refund. Supporting files: <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/PHASE1_BEFORE_AFTER.csv">before/after audit table</a> and <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/PHASE1_DQ_DETAILS.md">data-quality evidence</a>.</p>
+
+  <h2>All 12 business answers</h2>
+  <table>
+    <thead><tr><th>Q</th><th>Question</th><th>Final answer</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Cleaned delivered orders, all periods</td><td>316,981 orders</td></tr>
+      <tr><td>2</td><td>Net GMV by city since launch</td><td>Bengaluru ₹32,119,888.75; Mumbai ₹29,161,024.59; Gurugram ₹17,013,914.02; Hyderabad ₹16,812,980.89</td></tr>
+      <tr><td>3</td><td>Night order share since launch</td><td>16.890391%</td></tr>
+      <tr><td>4</td><td>Average GMV per order, night / day</td><td>₹475.075972 / ₹575.300771</td></tr>
+      <tr><td>5</td><td>On-time percentage, night / day</td><td>80.312170% / 66.584016% of eligible delivered orders</td></tr>
+      <tr><td>6</td><td>Contribution per order, night / day</td><td>-₹21.521775 / ₹97.174278</td></tr>
+      <tr><td>7</td><td>Lowest city-specific night contribution per order</td><td>Hyderabad (-₹52.143089/order)</td></tr>
+      <tr><td>8</td><td>Night repeat rate</td><td>85.715879%</td></tr>
+      <tr><td>9</td><td>Refund rate, night / day</td><td>3.709518% / 1.660034% of GMV</td></tr>
+      <tr><td>10</td><td>Duplicate excess order rows removed</td><td>3,702</td></tr>
+      <tr><td>11</td><td>Raw rows with UTC/Z timestamps</td><td>102,224</td></tr>
+      <tr><td>12</td><td>Night orders per assigned user, free / control</td><td>0.746706 / 0.650129; relative lift 14.854998%</td></tr>
+    </tbody>
+  </table>
+  <p>Q7 uses each city’s enabled store-night cost divided by that city’s night orders. The values above are from <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/12_BUSINESS_ANSWERS_FINAL.csv">the final answers output</a> and its <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/12_QUESTIONS_VALIDATION.csv">SQL/Python checks</a>.</p>
+
+  <h2>Contribution-margin waterfall and allocation</h2>
+  <table>
+    <thead><tr><th>Waterfall item</th><th>Amount</th><th>Treatment</th></tr></thead>
+    <tbody>
+      <tr><td>Delivered GMV</td><td>₹97,003,805.44</td><td>Sum of cleaned delivered-order GMV.</td></tr>
+      <tr><td>Discounts</td><td>-₹2,011,185.76</td><td>Deducted from merchandise base.</td></tr>
+      <tr><td>Refunds</td><td>-₹1,895,997.19</td><td>Separate negative refund transactions; included in net-GMV and refund measures, not deducted again from cost-sheet net revenue.</td></tr>
+      <tr><td>Net revenue</td><td>₹23,403,846.33</td><td>22% × (GMV − discounts) + delivery fees.</td></tr>
+      <tr><td>Rider cost</td><td>-₹6,728,164.00</td><td>Hourly rider-cost lookup × delivered orders.</td></tr>
+      <tr><td>Packaging cost</td><td>-₹1,216,082.00</td><td>₹7 per delivered order.</td></tr>
+      <tr><td>Night store cost</td><td>-₹2,060,800.00</td><td>16 enabled stores × 56 dates × ₹2,300.</td></tr>
+      <tr><td>Contribution</td><td>₹13,398,800.33</td><td>Net revenue less rider, packaging and allocated night-store cost.</td></tr>
+    </tbody>
+  </table>
+  <p>The 56 inclusive dates are 28 Sep–22 Nov 2026. All 896 store-nights are retained in the cost base, including zero-order nights (observed count: 0). Global night allocation divides ₹2,060,800 by 29,343 delivered night orders, or ₹70.2314 per night order. The city ranking uses city-specific store-nights and city night-order denominators. See the <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/UNIT_ECONOMICS_WATERFALL.csv">waterfall output</a> and <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/STORE_NIGHT_RECONCILIATION.csv">store-night reconciliation</a>.</p>
+
+  <h2>Experiment method and results</h2>
+  <p>Analysis uses the assigned-user population: 42,000 users (20,902 control; 21,098 free delivery), including assigned users with no orders. There were no duplicate or missing assignments in the validation output. Observed city balance test p=0.492; pre-period mean orders were 3.414 control and 3.408 treatment (Welch p=0.826). Balance tests describe observed characteristics; they do not prove assignment integrity.</p>
+  <p>For night orders per assigned user, control was 0.650129 and free delivery was 0.746706, a +0.096577 absolute difference and +14.855% relative lift. The 95% user-level bootstrap interval for the absolute difference was +0.064658 to +0.125838; raw p=1.66e-10 and Holm-adjusted p=1.49e-9 across nine outcomes. Treatment contribution per assigned user was lower (-₹14.25; 95% CI -₹21.19 to -₹7.80; Holm p=4.93e-5). Conversion, AOV and refund-rate differences were not statistically distinguishable in these outputs. The experiment covers the observed window; it does not establish long-term retention or future profitability. Treat results as exploratory absent independently documented preregistration.</p>
+  <p>Weekly relative night-order lift decreased from 36.57% in the first week to -0.03% in week eight. The treatment-by-week analysis is aggregate/descriptive, not an independent user-level longitudinal causal estimate. See <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/EXPERIMENT_EXTENDED_RESULTS.csv">extended experiment results</a>, <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/RANDOMIZATION_VALIDATION.md">assignment checks</a> and <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/NOVELTY_ANALYSIS.md">novelty limitations</a>.</p>
+
+  <h2>Dashboard and verification status</h2>
+  <p><a href="https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/">Open the Streamlit dashboard</a>. <strong>M5 dashboard verification is PARTIAL.</strong> Selected city and combined city/hour filter behavior has evidence, but all 16 views, every filter combination, empty states, drill-downs and CSV downloads have not all been browser-tested. No dashboard screenshots are bundled with this report. See the <a href="DASHBOARD_FUNCTIONALITY_CHECKLIST.md">dashboard checklist</a>.</p>
+  <p class="note">The GitHub Pages deployment and its report asset routes were not verified working at this review: the CFO PDF Pages URL returned 404 and the open landing page showed stale/missing assets. If an asset link fails, use the public repository’s <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/tree/main/reports">reports folder</a> or the repository-hosted PDFs.</p>
+
+  <h2>AI judgment and limitations</h2>
+  <p>AI assisted profiling, code/report drafting and formatting; calculations were executed and checked against analytical outputs. A real issue found during development was timezone-aware IST timestamps parsed as UTC without conversion, shifting night-hour classification. It was corrected by explicit conversion to Asia/Kolkata. See <a href="AI_JUDGMENT.md">AI judgment and validation notes</a>.</p>
+  <p>Important limits include fixed-cost allocation assumptions, the short experiment window, uncertainty about long-term retention, descriptive weekly interaction, and incomplete dashboard browser acceptance. Negative contribution estimates depend on supplied cost-sheet definitions; refunds are handled separately as stated above.</p>
+
+  <h2>Reproducibility and source links</h2>
+  <p>With the supplied source-data archive and analysis environment locally available, run from the project root:</p>
+  <p><code>.venv\Scripts\python.exe analysis.py<br>
+  .venv\Scripts\python.exe unit_economics.py<br>
+  .venv\Scripts\python.exe store_night_calendar.py<br>
+  .venv\Scripts\python.exe final_answers.py<br>
+  .venv\Scripts\python.exe validate_12_sql_python.py<br>
+  .venv\Scripts\python.exe experiment_extended.py<br>
+  .venv\Scripts\python.exe novelty_analysis.py<br>
+  .venv\Scripts\python.exe generate_cfo_memo_pdf.py<br>
+  .venv\Scripts\python.exe generate_detailed_report.py<br>
+  .venv\Scripts\python.exe verify_cfo_pdf.py<br>
+  .venv\Scripts\python.exe -m pytest tests -q</code></p>
+  <p>Raw source customer/order inputs are not included in the public Git repository. The public source links are the <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics">GitHub repository</a>, its <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/tree/main/sql">SQL directory</a> and the <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/tree/main/reports">analytical output directory</a>.</p>
 </body>
 </html>

@@ -1,56 +1,59 @@
 # Zippto Night Owl Analytics
 
-Production-oriented analysis of Zippto's late-night delivery experiment.
+Analysis of Zippto's late-night delivery economics, customer behaviour and randomized free-delivery experiment.
 
-## Business problem
-Zippto launched 00:00-04:00 IST delivery in four cities and randomized delivery-fee waivers between free-delivery and control users. This project assesses GMV, profitability, customer behaviour and the experiment.
+## Public project links
+- **Dashboard:** [Streamlit app](https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/) — deployment may sleep or hit resource limits; the full dashboard acceptance remains **PARTIAL**.
+- **Public report:** [GitHub Pages report](https://harika-t634.github.io/Zippto-Night-Owl-Analytics/) — Pages currently has a known asset/deployment issue; use the repository-hosted artifacts below if the link does not load.
+- **One-page CFO memo:** [PDF in this repository](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf) · [Markdown source](reports/CFO_MEMO.md)
+- **Detailed analytical report:** [PDF in this repository](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/DETAILED_ANALYTICAL_REPORT.pdf)
+- **All 12 business answers:** [Markdown](reports/12_BUSINESS_ANSWERS_FINAL.md) · [reconciled results CSV](reports/12_BUSINESS_ANSWERS_FINAL.csv)
+- **Acceptance status:** [M1–M7 and bonus status](FINAL_SUBMISSION_STATUS.md)
 
-## Dataset
-The supplied archive includes order, customer, store, rider, experiment and cost files for 16 weeks. Raw source files are retained and not modified.
+The GitHub Pages URL is listed for convenience, not represented as a currently verified working route. During the presentation review, the page displayed stale report links and its CFO PDF route returned 404. M5 remains partial: the filters and views are implemented, but the complete 16-view, combined-filter, empty-state, drill-down and download browser pass has not been completed.
 
-## Technologies
-Python, Pandas, NumPy, DuckDB, SciPy, Statsmodels, Plotly, Streamlit, Pytest and ReportLab.
+## Findings at a glance
+- Night contribution is **-₹21.52 per delivered order**, versus **₹97.17 by day**, under the documented cost allocation.
+- Night contribution totals **-₹631,513** after allocating ₹2,060,800 of fixed cost across 896 store-nights and 29,343 delivered night orders.
+- Free delivery increased night orders per assigned user by **0.0966** (14.855%; 95% user-level bootstrap CI 0.0647–0.1258), but treatment contribution per assigned user was lower. This does not establish durable retention or justify expansion without a profitability intervention.
 
-## Architecture
-- `analysis.py`: cleaning, 12-question and DuckDB preparation
-- `unit_economics.py`: margin waterfall and cost allocation
-- `experiment_analysis.py`: user-level experimental outcomes
-- `forecast_and_bonus.py`: chronological demand baseline and Bonus A
-- `app.py`: interactive dashboard and controlled Ask the Data
-- `sql/`: analytical SQL
-- `data/processed/`: cleaned analytical outputs
-- `reports/`: answer, experiment, CFO and validation outputs
-- `docs/`: assumptions and implementation guides
+## Why 316,981 and 173,726 are both correct
+The final cleaned delivered-order file contains **316,981** delivered orders across its full observed timestamp range, **3 Aug 2026 06:00 IST–22 Nov 2026 23:59 IST**. The dashboard defaults to its **Since launch** toggle, which filters at **28 Sep 2026 00:00 IST** and ends at the same final available timestamp. That post-cutoff population contains **173,726** orders; the remaining **143,255** orders precede launch. The two counts use different time populations, not different cleaning rules.
 
-## Cleaning
-City aliases are standardized, Z/UTC legacy POS timestamps are converted to Asia/Kolkata, app naive timestamps are localized as IST, test rows are excluded and separate negative refunds are retained. Deduplication keeps the first `order_id` occurrence and records excess occurrences for audit.
+## Metric and data definitions
+- Night is 00:00–03:59 in Asia/Kolkata. The launch cutoff is 28 Sep 2026 00:00 IST.
+- Raw Z-suffixed POS timestamps are UTC and converted to IST; app timestamps without a timezone are treated as IST-local.
+- Deduplication keeps the first row for each `order_id`; test orders are excluded from delivered-order analysis.
+- Refunds are separate negative `REFUNDED` transactions linked using their `-R` suffix; negative GMV alone is not treated as sufficient refund evidence.
+- Net revenue follows the supplied cost sheet: 22% × (GMV − discount) + delivery fee. Refunds are shown in net-GMV/refund analyses and are not deducted again from this cost-sheet contribution formula.
+- Night store fixed cost is ₹2,300 per enabled store per calendar night. The global night/day model uses 16 enabled stores × 56 dates = 896 store-nights, including any zero-order nights, and spreads the total across all 29,343 delivered night orders. City comparison uses that city's enabled store-nights and night orders.
 
-## Metrics
-Night is 00:00-03:59 IST. Net GMV is delivered GMV plus negative refund GMV. Net revenue follows the cost sheet: 22% of (GMV-discount) plus delivery fee. Contribution is net revenue less rider cost, packaging and allocated applicable night-store cost.
+## Reproduce the analysis
+Use the supplied source-data archive locally; raw customer/order inputs are not included in this public Git repository. From the repository root, with the project environment and source files in place:
 
-## Run
 ```bat
 .venv\Scripts\python.exe analysis.py
 .venv\Scripts\python.exe unit_economics.py
-.venv\Scripts\python.exe experiment_analysis.py
-.venv\Scripts\python.exe forecast_and_bonus.py
+.venv\Scripts\python.exe store_night_calendar.py
+.venv\Scripts\python.exe final_answers.py
+.venv\Scripts\python.exe validate_12_sql_python.py
+.venv\Scripts\python.exe experiment_extended.py
+.venv\Scripts\python.exe novelty_analysis.py
+.venv\Scripts\python.exe generate_cfo_memo_pdf.py
+.venv\Scripts\python.exe generate_detailed_report.py
+.venv\Scripts\python.exe verify_cfo_pdf.py
 .venv\Scripts\python.exe -m pytest tests -q
-.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-## Key findings
-Actual rerun findings include night contribution margin of -₹21.52 per order versus ₹97.17 day, 14.855% free-delivery night-order lift, and 85.72% night repeat rate. Fixed-cost allocation assumptions and experiment limitations remain important.
+`requirements.txt` describes the lightweight dashboard runtime only. The local analysis/report environment also uses the packages required by the analysis and PDF scripts; do not treat the dashboard-only requirements file as a complete clean-room analysis lockfile.
 
-## Limitations
-Public links should be used only after live verification. Forecasting uses limited post-launch history and should not be interpreted as high-confidence.
+## Project structure
+- `analysis.py`, `data_quality_audit.py`: cleaning and data-quality checks.
+- `unit_economics.py`, `store_night_calendar.py`: margin waterfall and fixed-cost allocation.
+- `final_answers.py`, `validate_12_sql_python.py`, `sql/`: 12 business questions and SQL/Python reconciliation.
+- `experiment_extended.py`, `novelty_analysis.py`: assigned-user experiment outcomes, uncertainty and weekly trend.
+- `app.py`: Streamlit dashboard, filters, charts, record table and controlled Ask-the-Data questions.
+- `reports/`: final analytical outputs, reconciliations, CFO memo and detailed report.
+- `docs/`: dashboard guidance, AI judgment and public-report source files.
 
-## Public GitHub
-Repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics
-
-Dashboard: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
-
-Public report: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/
-
-PDF: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/reports/CFO_MEMO.pdf
-
-The public deployment and report links should be re-verified after changes. Do not commit secrets or unnecessarily sensitive personal data.
+See [the detailed report](reports/DETAILED_ANALYTICAL_REPORT.pdf), [AI judgment](docs/AI_JUDGMENT.md), [dashboard checklist](docs/DASHBOARD_FUNCTIONALITY_CHECKLIST.md) and [final status](FINAL_SUBMISSION_STATUS.md) for methods, evidence and limitations.
