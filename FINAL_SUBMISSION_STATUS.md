@@ -31,6 +31,11 @@ Actual local HEAD verified: `d41b4079d741f393aca9828bd633bcbb63cadb56`.
 ## Latest local test result
 11 tests passed.
 
+## Local/public dashboard evidence
+- Public Streamlit default loaded and showed 173,726 delivered orders.
+- Public city filter Bengaluru + 00-03 hour-band combined filter produced 10,070 delivered orders and ₹4,806,626 GMV in browser verification.
+- The full 16-view, remaining combined-filter, empty-combination, drill-down and CSV-download browser pass remains incomplete.
+
 ## Verified public links
 - GitHub repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics
 - GitHub CFO PDF: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf

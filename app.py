@@ -40,7 +40,8 @@ def load_refunds():
         refunds["hour"], [-1, 3, 7, 11, 15, 19, 23],
         labels=["00-03", "04-07", "08-11", "12-15", "16-19", "20-23"],
     ).astype(str)
-    return refunds
+    experiment = pd.read_csv(BASE / "experiment_assignment.csv")
+    return refunds.merge(experiment, on="customer_id", how="left")
 
 
 st.set_page_config(page_title="ZIPTTO NIGHT OWL", layout="wide")
@@ -93,6 +94,8 @@ if hour_band:
     refund_filtered = refund_filtered[refund_filtered["hour_band"].isin(hour_band)]
 if week:
     refund_filtered = refund_filtered[refund_filtered["week"].isin(week)]
+if experiment_group:
+    refund_filtered = refund_filtered[refund_filtered["experiment_group"].isin(experiment_group)]
 net_gmv = gmv + refund_filtered["gmv"].sum()
 refund_rate = 100 * abs(refund_filtered["gmv"].sum()) / gmv if gmv else 0
 eligible = filtered["delivered_minutes"].notna() & filtered["promised_minutes"].notna()
@@ -144,12 +147,12 @@ e2.metric("Contribution margin per order", f"₹{econ['contribution'].mean():,.2
 city_cm = econ.groupby("city", as_index=False)["contribution"].sum()
 segment_cm = econ.groupby("night", as_index=False)["contribution"].mean()
 segment_cm["segment"] = segment_cm["night"].map({True: "Night", False: "Day"})
-hour_cm = econ.groupby("hour", as_index=False)["contribution"].mean()
+hour_band_cm = econ.groupby("hour_band", as_index=False)["contribution"].mean()
 
 c1, c2 = st.columns(2)
 c1.plotly_chart(px.bar(city_cm, x="city", y="contribution", title="Contribution margin by city"), use_container_width=True)
 c2.plotly_chart(px.bar(segment_cm, x="segment", y="contribution", title="Night versus day margin per order"), use_container_width=True)
-st.plotly_chart(px.bar(hour_cm, x="hour", y="contribution", title="Contribution margin per order by hour"), use_container_width=True)
+st.plotly_chart(px.bar(hour_band_cm, x="hour_band", y="contribution", title="Contribution margin by hour band"), use_container_width=True)
 
 left, right = st.columns(2)
 night_counts = filtered.groupby("night").size().rename({False: "Day", True: "Night"})
