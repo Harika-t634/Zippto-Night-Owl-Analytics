@@ -52,5 +52,6 @@ Actual local HEAD verified: `d41b4079d741f393aca9828bd633bcbb63cadb56`.
 
 ## Known limitations
 - Public dashboard and public report acceptance remain externally limited.
+- Latest public Streamlit check: app was asleep and wake requested; operational result was not yet confirmed.
 - Full M1-M6 and bonuses are not fully verified in this status.
 - Do not claim 100% submission completeness.
