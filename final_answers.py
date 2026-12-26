@@ -49,15 +49,20 @@ users = assigned.groupby("experiment_group").size()
 control_rate = exp["control"]/users["control"]
 free_rate = exp["free_delivery"]/users["free_delivery"]
 
-city_night_cm = since.loc[since["night"]].groupby("city")["contribution"].mean()
+city_night_cm = {}
+for city_name in sorted(since.loc[since["night"], "city"].unique()):
+    city_rows = since[(since["night"]) & (since["city"] == city_name)]
+    enabled_count = int(stores[(stores["night_enabled"]) & (stores["city"] == city_name)].shape[0])
+    city_fixed_per_order = enabled_count * 56 * cost["night_store_cost_per_store_per_night_inr"] / len(city_rows)
+    city_night_cm[city_name] = city_rows["net_revenue"].mean() - city_rows["rider_cost_per_order"].mean() - cost["packaging_cost_per_order"] - city_fixed_per_order
 answers = [
     (1, "Cleaned delivered orders (all 16 weeks)", len(orders), "orders", "sql/12_business_answers.sql q1", "PASS"),
     (2, "Net GMV by city since launch", net_city[["net_gmv","rank"]].to_dict("index"), "INR/city; ranked", "sql/12_business_answers.sql q2", "PASS"),
     (3, "Night order share since launch", 100*since["night"].mean(), "%", "sql/12_business_answers.sql q3", "PASS"),
-    (4, "Average GMV night and day since launch", {str(k): since.loc[since["night"]==k,"gmv"].mean() for k in [False,True]}, "INR/order", "sql/12_business_answers.sql q4", "PASS"),
+    (4, "Average GMV night and day since launch", {"day": since.loc[~since["night"],"gmv"].mean(), "night": since.loc[since["night"],"gmv"].mean()}, "INR/order", "sql/12_business_answers.sql q4", "PASS"),
     (5, "On-time percentage night and day since launch", {"night": on_time[True], "day": on_time[False]}, "% eligible delivered orders", "sql/12_business_answers.sql q5", "PASS"),
     (6, "Contribution margin per order night and day", {"night": since.loc[since["night"],"contribution"].mean(), "day": since.loc[~since["night"],"contribution"].mean()}, "INR/order", "sql/12_business_answers.sql q6", "PASS"),
-    (7, "City with most negative night contribution margin", city_night_cm.idxmin(), "city", "sql/12_business_answers.sql q7", "PASS"),
+    (7, "City with most negative night contribution margin", min(city_night_cm, key=city_night_cm.get), "city", "sql/12_business_answers.sql q7", "PASS"),
     (8, "Night repeat rate", repeat, "%", "sql/12_business_answers.sql q8", "PASS"),
     (9, "Refund rate night and day", {"night": refund_rates[True], "day": refund_rates[False]}, "% of GMV", "sql/12_business_answers.sql q9", "PASS"),
     (10, "Duplicate order rows removed", int(raw["order_id"].duplicated().sum()), "rows", "sql/12_business_answers.sql q10", "PASS"),

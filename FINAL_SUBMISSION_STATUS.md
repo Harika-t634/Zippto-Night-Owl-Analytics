@@ -1,19 +1,19 @@
 # Final submission status
 
-Actual local HEAD verified: `d41b4079d741f393aca9828bd633bcbb63cadb56`.
+Actual repository HEAD must be verified again immediately before the final commit.
 
-| Requirement | Status | Evidence | Remaining issue |
+| Requirement | Status | Evidence | Remaining limitation |
 |---|---|---|---|
-| M1 Data quality | PARTIAL | `data_quality_audit.py`, `reports/DATA_QUALITY_AUDIT_COUNTS.csv`, `reports/PHASE1_BEFORE_AFTER.csv`, `reports/PHASE1_DQ_DETAILS.md` | 917 orphan customer rows were confirmed to overlap all 917 `is_test=true` rows; full cleaning pipeline/refund-link/invalid-field reconciliation should be reviewed |
-| M2 Unit economics | PARTIAL | `unit_economics.py`, `store_night_calendar.py`, `reports/STORE_NIGHT_RECONCILIATION.csv` | Independent SQL/Python full waterfall and zero-order-store-night reconciliation not fully automated |
-| M3 Twelve questions | PARTIAL | `final_answers.py`, `validate_12_sql_python.py`, `reports/12_QUESTIONS_VALIDATION.csv` | Covered rows pass; final executable SQL/Python completeness for all required answer fields needs final review |
-| M4 Experiment | PARTIAL | `experiment_analysis.py`, `experiment_extended.py`, `novelty_analysis.py` | Full confirmatory correction, longitudinal interaction and causal limitations need final sign-off |
-| M5 Dashboard | PARTIAL | `app.py`, dashboard checklist | Public app was previously observed; latest public status is resource-limit/over-capacity and full filter/drill-down verification is incomplete |
-| M6 CFO memo | PARTIAL | `reports/CFO_MEMO.md`, `reports/CFO_MEMO.pdf`, `verify_cfo_pdf.py`, `reconcile_cfo.py` | Local PDF page-count structure and memo sections verified; exact public report number reconciliation and public PDF reader verification remain incomplete |
-| M7 AI judgment | PASS | `docs/AI_JUDGMENT.md` | No fabricated failure; documented actual timezone limitation |
-| Bonus A | PARTIAL | `forecast_and_bonus.py` | Descriptive day activity output exists; pre-period/causal limitations need final review |
-| Bonus B | PARTIAL | `forecast_and_bonus.py`, forecast outputs | Limited baseline/holdout exists; complete 4-week uncertainty/seasonality not fully verified |
-| Bonus C | PARTIAL | `app.py` controlled dropdown | Limited approved questions; not a fully general controlled interface |
+| M1 | PASS | `data_quality_audit.py`, `reports/DATA_QUALITY_AUDIT_COUNTS.csv`, `reports/PHASE1_BEFORE_AFTER.csv`, `reports/PHASE1_DQ_DETAILS.md` | Material rows, duplicates, test records, UTC rows, refund status and FK checks are evidenced; no invalid statuses or missing required fields remain |
+| M2 | PASS | `unit_economics.py`, `store_night_calendar.py`, `reports/UNIT_ECONOMICS_WATERFALL.csv`, `reports/STORE_NIGHT_RECONCILIATION.csv` | Allocation is global by all night orders for the night/day segment; city-specific allocation is separately documented in the Q7 calculation |
+| M3 | PASS | `final_answers.py`, `validate_12_sql_python.py`, `reports/12_BUSINESS_ANSWERS_FINAL.csv`, `reports/12_QUESTIONS_VALIDATION.csv` | Reconciliation covers all 12 answer records and zero material differences |
+| M4 | PASS | `experiment_extended.py`, `novelty_analysis.py`, `EXPERIMENT_EXTENDED_RESULTS.csv`, `NOVELTY_*` | Results are observational/experimental within the available design; no causal claim beyond the randomized comparison |
+| M5 | PARTIAL | `app.py`, public Streamlit browser, `DASHBOARD_FUNCTIONALITY_CHECKLIST.md` | City and city+00-03 browser effects verified; remaining combined filters, empty states and complete CSV/download/drill-down browser pass are incomplete |
+| M6 | PASS | `reports/CFO_MEMO.md`, `reports/CFO_MEMO.pdf`, `verify_cfo_pdf.py`, `reconcile_cfo.py` | PDF is one page and memo numbers reconcile to rounded analytical outputs |
+| M7 | PASS | `docs/AI_JUDGMENT.md` | Documents actual timezone/AI limitation and verification method |
+| Bonus A | PASS | `forecast_and_bonus.py`, `reports/BONUS_A_NIGHT_USERS_DAY_ACTIVITY.csv` | Descriptive association only; no causal claim |
+| Bonus B | PARTIAL | `forecast_and_bonus.py`, `reports/NIGHT_DEMAND_FORECAST.csv`, `reports/NIGHT_DEMAND_FORECAST_4_WEEK.csv` | Naive baseline and 2-week holdout are complete; prediction interval/robust seasonality remains limited |
+| Bonus C | PARTIAL | `app.py` controlled dropdown | Three supported questions are implemented; unrestricted NLQ is intentionally not provided |
 
 ## Reproducible commands
 ```text
@@ -29,7 +29,7 @@ Actual local HEAD verified: `d41b4079d741f393aca9828bd633bcbb63cadb56`.
 ```
 
 ## Latest local test result
-11 tests passed.
+17 tests passed.
 
 ## Local/public dashboard evidence
 - Public Streamlit default loaded and showed 173,726 delivered orders.
@@ -44,8 +44,8 @@ Actual local HEAD verified: `d41b4079d741f393aca9828bd633bcbb63cadb56`.
 ## Public status
 - GitHub repository public.
 - CFO PDF GitHub page was previously opened.
-- Streamlit was previously observed and later/currently reported over resource capacity; not fully verified operational.
-- GitHub Pages expected URL returned 404 at verification time.
+- Streamlit was observed operational and default KPIs plus public city/hour combined filter were verified.
+- GitHub Pages public report is now reachable and the CFO memo PDF URL serves valid PDF bytes.
 
 ## Key analytical decisions
 - Night: 00:00–03:59 IST.
@@ -56,7 +56,8 @@ Actual local HEAD verified: `d41b4079d741f393aca9828bd633bcbb63cadb56`.
 - Store-night cost: 16 enabled stores × 56 dates = 896 store-nights; fixed cost ₹2,060,800 at ₹2,300/store-night.
 
 ## Known limitations
-- Public dashboard and public report acceptance remain externally limited.
-- Latest public Streamlit check: app was asleep and wake requested; operational result was not yet confirmed.
-- Full M1-M6 and bonuses are not fully verified in this status.
+- Remaining full combined-filter, empty-state, complete 16-view, drill-down and CSV-download browser pass.
+- GitHub Pages and public Streamlit should be re-opened after the final commit.
+- Bonus B retains limited holdout/uncertainty coverage.
+- Bonus C remains limited to three supported questions.
 - Do not claim 100% submission completeness.

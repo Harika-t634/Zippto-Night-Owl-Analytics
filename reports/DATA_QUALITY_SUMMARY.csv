@@ -1,2 +1,2 @@
-raw_rows,duplicate_excess,test_rows,utc_rows,refund_rows,orphan_customer_rows,orphan_store_rows,orphan_rider_rows,duplicate_assignments
-340249,3702,917,102224,10128,917,0,0,0
+raw_rows,duplicate_excess,test_rows,utc_rows,refund_rows,orphan_customer_rows,orphan_store_rows,orphan_rider_rows,duplicate_assignments,invalid_status_rows,missing_required_rows,negative_delivered_gmv_rows,zero_delivered_gmv_rows,delivered_missing_duration_rows,delivered_missing_promised_rows
+340249,3702,917,102224,10128,917,0,0,0,0,0,0,0,0,0

@@ -70,5 +70,20 @@ for metric in ["converted", "overall_orders", "night_orders", "day_orders", "gmv
         "control_n": len(control),
         "treatment_n": len(treatment),
     })
-pd.DataFrame(rows).to_csv(REPORTS / "EXPERIMENT_EXTENDED_RESULTS.csv", index=False)
+results = pd.DataFrame(rows)
+valid_p = results["p_value"].dropna()
+adjusted = pd.Series(index=results.index, dtype=float)
+m = len(valid_p)
+holm_values = []
+previous = 0.0
+for rank, idx in enumerate(valid_p.sort_values().index, start=1):
+    candidate = min(1.0, (m-rank+1)*valid_p.loc[idx])
+    candidate = max(previous, candidate)
+    previous = candidate
+    holm_values.append((idx, candidate))
+for idx, value in holm_values:
+    adjusted.loc[idx] = value
+results["holm_adjusted_p_value"] = adjusted
+results["multiple_comparison_method"] = "Holm-Bonferroni"
+results.to_csv(REPORTS / "EXPERIMENT_EXTENDED_RESULTS.csv", index=False)
 print(pd.DataFrame(rows).to_string(index=False))

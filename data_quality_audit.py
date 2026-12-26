@@ -51,6 +51,18 @@ summary = pd.DataFrame([{
     "orphan_rider_rows": int(orphan_rider),
     "duplicate_assignments": int(experiment_conflicts.gt(1).sum()),
 }])
+invalid_status = (~raw["status"].isin(["DELIVERED","REFUNDED","CANCELLED"])).sum()
+missing_required = raw[["order_id","customer_id","store_id","created_at","gmv","status"]].isna().any(axis=1).sum()
+negative_delivered = ((raw["status"]=="DELIVERED") & (raw["gmv"]<0)).sum()
+zero_delivered = ((raw["status"]=="DELIVERED") & (raw["gmv"]==0)).sum()
+missing_delivered_minutes = ((raw["status"]=="DELIVERED") & raw["delivered_minutes"].isna()).sum()
+missing_promised_minutes = ((raw["status"]=="DELIVERED") & raw["promised_minutes"].isna()).sum()
+summary["invalid_status_rows"] = int(invalid_status)
+summary["missing_required_rows"] = int(missing_required)
+summary["negative_delivered_gmv_rows"] = int(negative_delivered)
+summary["zero_delivered_gmv_rows"] = int(zero_delivered)
+summary["delivered_missing_duration_rows"] = int(missing_delivered_minutes)
+summary["delivered_missing_promised_rows"] = int(missing_promised_minutes)
 summary.to_csv(REPORTS/"DATA_QUALITY_SUMMARY.csv", index=False)
 print(pd.DataFrame(rows).to_string(index=False))
 print(summary.to_string(index=False))

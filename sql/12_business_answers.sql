@@ -35,7 +35,7 @@ GROUP BY 1;
 
 -- q5
 SELECT CASE WHEN cast(substr(created_at_ist, 12, 2) as int) < 4 THEN 'night' ELSE 'day' END period,
-       100.0 * avg(delivered_minutes <= promised_minutes) on_time_pct
+       100.0 * avg(cast(delivered_minutes <= promised_minutes as integer)) on_time_pct
 FROM read_csv('data/processed/cleaned_delivered_orders.csv', header=true)
 WHERE substr(created_at_ist, 1, 10) >= '2026-09-28'
 GROUP BY 1;

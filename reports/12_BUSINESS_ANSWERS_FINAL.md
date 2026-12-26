@@ -23,7 +23,7 @@ Validation: PASS
 
 ## Q4. Average GMV night and day since launch
 
-Answer: `{'False': np.float64(575.3007707278558), 'True': np.float64(475.07597246361996)}`  
+Answer: `{'day': np.float64(575.3007707278558), 'night': np.float64(475.07597246361996)}`  
 Unit: INR/order  
 SQL reference: `sql/12_business_answers.sql q4`  
 Validation: PASS
@@ -44,7 +44,7 @@ Validation: PASS
 
 ## Q7. City with most negative night contribution margin
 
-Answer: `Gurugram`  
+Answer: `Hyderabad`  
 Unit: city  
 SQL reference: `sql/12_business_answers.sql q7`  
 Validation: PASS

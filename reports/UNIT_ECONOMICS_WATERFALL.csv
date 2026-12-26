@@ -1,0 +1,9 @@
+component,amount,calculation
+GMV,97003805.44,sum(cleaned delivered GMV)
+Discounts,-2011185.7600000002,negative sum of discounts
+Refunds,-1895997.19,negative positive refunded GMV
+Net revenue,23403846.3296,22% x (GMV-discount) + delivery fees; refunds excluded by cost-sheet definition
+Rider cost,-6728164.0,hour lookup x delivered orders
+Packaging cost,-1216082.0,₹7 x delivered orders
+Night store cost,-2060800.0000000002,"16 enabled stores x 56 dates x ₹2300, allocated across night orders"
+Contribution,13398800.329599999,net revenue - rider - packaging - night store cost

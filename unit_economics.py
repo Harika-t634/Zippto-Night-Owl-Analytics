@@ -53,11 +53,51 @@ city = orders.groupby("city").agg(
 ).reset_index()
 city["contribution_per_order"] = city["contribution"] / city["orders"]
 
-night_city = orders[orders["segment"] == "Night"].groupby("city").agg(
-    orders=("order_id", "count"), gmv=("gmv", "sum"),
-    net_revenue=("net_revenue", "sum"), contribution=("contribution", "sum")
+night_city_rows = []
+for city_name in sorted(orders.loc[orders["segment"] == "Night","city"].unique()):
+    city_orders = orders[(orders["segment"] == "Night") & (orders["city"] == city_name)]
+    enabled_count = int(stores[(stores["night_enabled"]) & (stores["city"] == city_name)].shape[0])
+    city_fixed_per_order = enabled_count * n_dates * night_store_cost / len(city_orders)
+    contribution = city_orders["pre_fixed_contribution"].sum() - city_fixed_per_order * len(city_orders)
+    night_city_rows.append({
+        "city": city_name,
+        "orders": len(city_orders),
+        "gmv": city_orders["gmv"].sum(),
+        "net_revenue": city_orders["net_revenue"].sum(),
+        "contribution": contribution,
+        "contribution_per_order": contribution / len(city_orders),
+    })
+night_city = pd.DataFrame(night_city_rows)
+
+orders["hour_band"] = pd.cut(
+    orders["hour"], [-1,3,7,11,15,19,23],
+    labels=["00-03","04-07","08-11","12-15","16-19","20-23"],
+).astype(str)
+hour_band = orders.groupby("hour_band").agg(
+    orders=("order_id","count"), gmv=("gmv","sum"),
+    net_revenue=("net_revenue","sum"),
+    rider_cost=("rider_cost_per_order","sum"),
+    packaging_cost=("packaging_cost","sum"),
+    allocated_night_store_cost=("allocated_night_store_cost","sum"),
+    contribution=("contribution","sum"),
 ).reset_index()
-night_city["contribution_per_order"] = night_city["contribution"] / night_city["orders"]
+hour_band["contribution_per_order"] = hour_band["contribution"] / hour_band["orders"]
+
+refunds = pd.read_csv(DATA / "cleaned_refunds.csv")
+refunds["created_at_ist"] = pd.to_datetime(refunds["created_at_ist"], utc=True).dt.tz_convert("Asia/Kolkata")
+refund_gmv = refunds.loc[refunds["created_at_ist"] >= pd.Timestamp("2026-09-28", tz="Asia/Kolkata"), "gmv"].abs().sum()
+waterfall = pd.DataFrame([
+    {"component":"GMV","amount":orders["gmv"].sum(),"calculation":"sum(cleaned delivered GMV)"},
+    {"component":"Discounts","amount":-orders["discount"].sum(),"calculation":"negative sum of discounts"},
+    {"component":"Refunds","amount":-refund_gmv,"calculation":"negative positive refunded GMV"},
+    {"component":"Net revenue","amount":orders["net_revenue"].sum(),"calculation":"22% x (GMV-discount) + delivery fees; refunds excluded by cost-sheet definition"},
+    {"component":"Rider cost","amount":-orders["rider_cost_per_order"].sum(),"calculation":"hour lookup x delivered orders"},
+    {"component":"Packaging cost","amount":-orders["packaging_cost"].sum(),"calculation":"₹7 x delivered orders"},
+    {"component":"Night store cost","amount":-orders["allocated_night_store_cost"].sum(),"calculation":"16 enabled stores x 56 dates x ₹2300, allocated across night orders"},
+    {"component":"Contribution","amount":orders["contribution"].sum(),"calculation":"net revenue - rider - packaging - night store cost"},
+])
+waterfall.to_csv(REPORTS / "UNIT_ECONOMICS_WATERFALL.csv", index=False)
+hour_band.to_csv(REPORTS / "UNIT_ECONOMICS_BY_HOUR_BAND.csv", index=False)
 
 hour_summary.to_csv(REPORTS / "UNIT_ECONOMICS_BY_HOUR.csv", index=False)
 segment.to_csv(REPORTS / "UNIT_ECONOMICS_BY_SEGMENT.csv", index=False)

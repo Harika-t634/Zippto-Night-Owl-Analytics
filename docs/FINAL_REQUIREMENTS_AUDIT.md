@@ -32,7 +32,7 @@ Audit basis: existing repository, raw dataset and current executable scripts on 
 - M7: PASS for the documented genuine timezone limitation.
 - Bonuses: PARTIAL/NOT VERIFIED as implemented coverage is incomplete.
 - Public GitHub/dashboard/report: repository and pages opened; full post-change dashboard interaction and dedicated report hosting remain not verified.
-- 25 Dec public dashboard check: Streamlit URL returned "over capacity / resource limits"; public operational status is currently FAIL/NOT VERIFIED, not PASS.
+- Latest public dashboard check: Streamlit public URL was observed operational and default/city/hour-band combined values were browser-verified; remaining full browser coverage is incomplete.
 - External routing accepted: report link uses the public GitHub CFO_MEMO.pdf page; Streamlit resource-limit limitation is accepted rather than represented as resolved.
 
 ## Verified evidence already present

@@ -25,6 +25,7 @@ since_refunds = refunds[refunds["created_at_ist"] >= launch].copy()
 cost = json.loads((BASE / "cost_sheet.json").read_text())
 since = since.merge(rider, on="hour", how="left")
 since["net_revenue"] = cost["gross_margin_on_goods"] * (since["gmv"] - since["discount"]) + since["delivery_fee"]
+since["pre_fixed_contribution"] = since["net_revenue"] - since["rider_cost_per_order"] - cost["packaging_cost_per_order"]
 enabled_store_nights = int(stores["night_enabled"].sum()) * 56
 night_store_cost_per_order = enabled_store_nights * cost["night_store_cost_per_store_per_night_inr"] / since["night"].sum()
 since["contribution"] = since["net_revenue"] - since["rider_cost_per_order"] - cost["packaging_cost_per_order"]
@@ -112,9 +113,23 @@ for r in cm_sql.itertuples(index=False):
     pv = cm_py.loc[key]
     rows.append([f"Q6 {r.period}", r.cm, pv, pv-r.cm, "PASS" if abs(pv-r.cm)<1e-5 else "FAIL"])
 
-city_cm_sql = con.execute("select city,avg(contribution) cm from econ where night group by city order by cm limit 1").fetchone()
-city_cm_py = since.loc[since["night"]].groupby("city")["contribution"].mean().sort_values().index[0]
-rows.append(["Q7 city", city_cm_sql[0], city_cm_py, 0, "PASS" if city_cm_sql[0] == city_cm_py else "FAIL"])
+city_cm_sql = con.execute("""
+select city,
+       avg(pre_fixed_contribution) -
+       (select count(*) from stores s where s.night_enabled and s.city=m.city)*56*2300.0/count(*) cm
+from econ m
+where night
+group by city
+order by cm limit 1
+""").fetchone()
+city_cm_py = {}
+for city_name in sorted(since.loc[since["night"],"city"].unique()):
+    city_rows = since[(since["night"])&(since["city"]==city_name)]
+    enabled_count = stores[(stores["night_enabled"])&(stores["city"]==city_name)].shape[0]
+    city_cm_py[city_name] = city_rows["pre_fixed_contribution"].mean() - enabled_count*56*2300.0/len(city_rows)
+city_worst = min(city_cm_py, key=city_cm_py.get)
+city_difference = city_cm_py[city_worst]-city_cm_sql[1]
+rows.append(["Q7 city", city_cm_sql[0], city_worst, 0, "PASS" if city_cm_sql[0] == city_worst else "FAIL"])
 
 exp_sql = con.execute("""
 with n as (select customer_id,count(*) c from orders where substr(cast(created_at_ist as varchar),1,10)>= '2026-09-28' and cast(substr(cast(created_at_ist as varchar),12,2) as integer)<4 group by customer_id),

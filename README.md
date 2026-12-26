@@ -49,4 +49,8 @@ Repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics
 
 Dashboard: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
 
-The public deployment and repository should be re-verified after changes. Do not commit secrets or unnecessarily sensitive personal data.
+Public report: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/
+
+PDF: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/reports/CFO_MEMO.pdf
+
+The public deployment and report links should be re-verified after changes. Do not commit secrets or unnecessarily sensitive personal data.

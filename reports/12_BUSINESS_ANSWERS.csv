@@ -5,7 +5,7 @@ question,metric,answer,query_reference
 4,Average GMV night/day since launch,"{'day': 575.300771, 'night': 475.075972}",sql/12_business_answers.sql#q4
 5,On-time % night/day since launch,"{'day': 66.584016, 'night': 80.31217}",sql/12_business_answers.sql#q5
 6,Contribution margin per order night/day since launch,"{'day': 97.174278, 'night': -21.521775}",sql/12_business_answers.sql#q6
-7,City with most negative night contribution margin,Gurugram,sql/12_business_answers.sql#q7
+7,City with most negative night contribution margin,Hyderabad,sql/12_business_answers.sql#q7
 8,Night repeat rate since launch (%),85.715879,sql/12_business_answers.sql#q8
 9,Refund rate night/day since launch (%),"{'night': np.float64(3.7095179174868034), 'day': np.float64(1.6600337818186433)}",sql/12_business_answers.sql#q9
 10,Duplicate order rows removed,3702,sql/12_business_answers.sql#q10
