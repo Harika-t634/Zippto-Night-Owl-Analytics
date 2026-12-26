@@ -12,6 +12,6 @@ Review date: 26 Dec 2026.
 - Dashboard: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
 
 ## Verification state
-The GitHub Pages landing page loaded during review but showed stale links and missing assets; the Pages-hosted CFO PDF URL returned 404. The source landing page and report copies were corrected in this update, but deployment and all public asset routes require a fresh post-push check. Do not describe the Pages report as verified working until that check succeeds.
+The GitHub Pages build/deploy workflow completed successfully after the presentation update. The landing page rendered the updated public report, and the CFO and detailed PDF routes returned the current PDFs (one and three pages respectively). The answers and validation report routes also loaded. These checks verify the published report artifacts, not every dashboard interaction.
 
-Repository-hosted PDF links are the fallback. Public dashboard availability can change; the URL is provided, but M5 remains **PARTIAL**. Selected filters have evidence, while all 16 views, every combined-filter/empty-state case, drill-downs and CSV downloads have not all been browser-tested.
+Repository-hosted PDF links remain the fallback. Public dashboard availability can change; the URL is provided, but M5 remains **PARTIAL**. Selected filters have evidence, while all 16 views, every combined-filter/empty-state case, drill-downs and CSV downloads have not all been browser-tested.

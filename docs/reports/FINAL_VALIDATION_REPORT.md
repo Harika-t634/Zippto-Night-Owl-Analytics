@@ -11,7 +11,7 @@ Review date: 26 Dec 2026. This is a presentation and evidence consistency check;
 | Experiment | PASS — assigned-user estimates and intervals match final outputs | [Extended results](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/EXPERIMENT_EXTENDED_RESULTS.csv), randomization/novelty outputs | Nine outcomes Holm-adjusted. Weekly interaction is descriptive; no long-term-retention claim. |
 | CFO memo | PASS — one-page PDF and memo findings reconcile | [CFO PDF](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf) and Markdown source | One-page structure verified; not a visual print-proof. |
 | Detailed report | PASS — three-page PDF includes requested analytical sections | [Detailed PDF](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/DETAILED_ANALYTICAL_REPORT.pdf) | No bundled dashboard screenshots; layout checked structurally. |
-| Public report | Source updated; live route not verified | Pages source: `docs/index.html` | Landing page showed stale/missing assets and its CFO PDF route returned 404 during this review. |
+| Public report | PASS — Pages landing, CFO PDF, detailed PDF, answers and validation routes loaded after deployment | Pages source: `docs/index.html`, copies: `docs/reports/` | Deployment verifies report assets, not every dashboard interaction. |
 | Dashboard M5 | PARTIAL | `app.py`, `DASHBOARD_FUNCTIONALITY_CHECKLIST.md` | All 16 views, every filter combination, empty states, drill-downs and downloads are not all browser-tested. |
 
 ## CFO and waterfall reconciliation
@@ -23,4 +23,4 @@ Review date: 26 Dec 2026. This is a presentation and evidence consistency check;
 ## Public routes
 - Repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics
 - Dashboard: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
-- GitHub Pages: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/ — redeploy/recheck required before calling the report assets available there.
+- GitHub Pages: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/ — current landing page and report assets loaded after deployment.

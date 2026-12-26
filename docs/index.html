@@ -90,7 +90,7 @@
 
   <h2>Dashboard and verification status</h2>
   <p><a href="https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/">Open the Streamlit dashboard</a>. <strong>M5 dashboard verification is PARTIAL.</strong> Selected city and combined city/hour filter behavior has evidence, but all 16 views, every filter combination, empty states, drill-downs and CSV downloads have not all been browser-tested. No dashboard screenshots are bundled with this report. See the <a href="DASHBOARD_FUNCTIONALITY_CHECKLIST.md">dashboard checklist</a>.</p>
-  <p class="note">The GitHub Pages deployment and its report asset routes were not verified working at this review: the CFO PDF Pages URL returned 404 and the open landing page showed stale/missing assets. If an asset link fails, use the public repository’s <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/tree/main/reports">reports folder</a> or the repository-hosted PDFs.</p>
+  <p class="note">The landing page and CFO/detailed PDF routes loaded after the latest Pages deployment. If a hosted asset becomes unavailable, use the public repository’s <a href="https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/tree/main/reports">reports folder</a> or repository-hosted PDFs. M5 dashboard verification remains PARTIAL.</p>
 
   <h2>AI judgment and limitations</h2>
   <p>AI assisted profiling, code/report drafting and formatting; calculations were executed and checked against analytical outputs. A real issue found during development was timezone-aware IST timestamps parsed as UTC without conversion, shifting night-hour classification. It was corrected by explicit conversion to Asia/Kolkata. See <a href="AI_JUDGMENT.md">AI judgment and validation notes</a>.</p>

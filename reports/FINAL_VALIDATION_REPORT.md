@@ -12,7 +12,7 @@ Review date: 26 Dec 2026. This is a presentation and evidence consistency check;
 | Experiment | PASS — assigned-user estimates and intervals match extended results | `EXPERIMENT_EXTENDED_RESULTS.csv`, `RANDOMIZATION_VALIDATION.csv`, `NOVELTY_LIFT.csv` | Nine outcomes Holm-adjusted. Weekly interaction is descriptive; no durable-retention claim. |
 | CFO memo | PASS — one-page PDF; three evidence-backed findings, recommendation, risk and action; key memo numbers reconcile | `CFO_MEMO.md`, `CFO_MEMO.pdf`, `verify_cfo_pdf.py`, `CFO_NUMBER_RECONCILIATION.csv` | Page-tree and content checks are structural/text-source checks, not a visual print-proof. |
 | Detailed report | PASS — generated three-page PDF includes population split, data reconciliation, all 12 answers, complete waterfall, experiment, AI judgment, limitations and reproduction steps | `DETAILED_ANALYTICAL_REPORT.pdf`, `generate_detailed_report.py` | No bundled dashboard screenshots; PDF layout has structural, not human print-proof, review. |
-| Public report content | PASS in source; public route requires redeployment/recheck | `docs/index.html`, `docs/reports/` | During review the Pages landing page showed stale/missing assets and its CFO PDF route returned 404. Use repository-hosted artifacts as fallback. |
+| Public report content | PASS — Pages landing, CFO PDF, detailed PDF, answers and validation routes loaded after deployment | `docs/index.html`, `docs/reports/`, Pages browser/fetch check | Deployment verifies report assets; it does not verify every dashboard interaction. Use repository-hosted artifacts as fallback. |
 | Dashboard M5 | PARTIAL | `app.py`, `DASHBOARD_FUNCTIONALITY_CHECKLIST.md` | Selected city and combined city/hour behavior has evidence; all 16 views, all filter combinations, empty states, drill-downs and CSV downloads are not fully browser-tested. |
 
 ## CFO and waterfall reconciliation
@@ -26,4 +26,4 @@ Review date: 26 Dec 2026. This is a presentation and evidence consistency check;
 - CFO PDF in repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf
 - Detailed report PDF in repository: https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/DETAILED_ANALYTICAL_REPORT.pdf
 - Dashboard: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
-- GitHub Pages: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/ — not verified as serving the current report assets during this review.
+- GitHub Pages: https://harika-t634.github.io/Zippto-Night-Owl-Analytics/ — current landing page and report assets loaded after deployment.

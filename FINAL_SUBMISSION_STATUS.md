@@ -42,10 +42,11 @@ Status snapshot reviewed 26 Dec 2026. Use the repository commit history for the 
 - Streamlit URL: https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/
 
 ## Public status
-- GitHub repository is the durable fallback for report artifacts; the repository-hosted CFO and detailed PDFs are linked above.
+- GitHub Pages landing page and its current CFO/detailed PDF routes loaded after deployment; answers and validation report routes also returned content.
+- GitHub repository remains the durable fallback for report artifacts; the repository-hosted CFO and detailed PDFs are linked above.
 - Public Streamlit was previously observed with default 173,726 delivered orders and ₹97,003,805 GMV; do not treat that observation as current uptime.
 - City and city+00-03 public filter values were previously observed.
-- During the 26 Dec 2026 presentation review, the GitHub Pages landing page showed stale/missing assets and its CFO PDF route returned 404. The report source has been corrected, but the Pages route must be rechecked after deployment.
+- Before the presentation update deployed, the Pages landing page was stale and its CFO route returned 404; the updated source is now deployed and the report assets rechecked.
 
 ## Key analytical decisions
 - Night: 00:00–03:59 IST.
@@ -57,7 +58,7 @@ Status snapshot reviewed 26 Dec 2026. Use the repository commit history for the 
 
 ## Known limitations
 - Remaining full combined-filter, empty-state, complete 16-view, drill-down and CSV-download browser pass.
-- GitHub Pages and public Streamlit should be re-opened after the final commit; Pages assets were not serving correctly during this review.
+- Public Streamlit uptime can change; M5 browser coverage remains partial.
 - Bonus B retains limited holdout/uncertainty coverage.
 - Bonus C remains limited to three supported questions.
 - Do not claim 100% submission completeness.

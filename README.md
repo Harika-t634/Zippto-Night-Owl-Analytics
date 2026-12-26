@@ -4,13 +4,13 @@ Analysis of Zippto's late-night delivery economics, customer behaviour and rando
 
 ## Public project links
 - **Dashboard:** [Streamlit app](https://zippto-night-owl-analytics-uqvpvbmg55z2wrpgblyecz.streamlit.app/) — deployment may sleep or hit resource limits; the full dashboard acceptance remains **PARTIAL**.
-- **Public report:** [GitHub Pages report](https://harika-t634.github.io/Zippto-Night-Owl-Analytics/) — Pages currently has a known asset/deployment issue; use the repository-hosted artifacts below if the link does not load.
-- **One-page CFO memo:** [PDF in this repository](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf) · [Markdown source](reports/CFO_MEMO.md)
-- **Detailed analytical report:** [PDF in this repository](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/DETAILED_ANALYTICAL_REPORT.pdf)
+- **Public report:** [GitHub Pages report](https://harika-t634.github.io/Zippto-Night-Owl-Analytics/)
+- **One-page CFO memo:** [PDF on GitHub Pages](https://harika-t634.github.io/Zippto-Night-Owl-Analytics/reports/CFO_MEMO.pdf) · [PDF in this repository](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/CFO_MEMO.pdf) · [Markdown source](reports/CFO_MEMO.md)
+- **Detailed analytical report:** [PDF on GitHub Pages](https://harika-t634.github.io/Zippto-Night-Owl-Analytics/reports/DETAILED_ANALYTICAL_REPORT.pdf) · [PDF in this repository](https://github.com/Harika-t634/Zippto-Night-Owl-Analytics/blob/main/reports/DETAILED_ANALYTICAL_REPORT.pdf)
 - **All 12 business answers:** [Markdown](reports/12_BUSINESS_ANSWERS_FINAL.md) · [reconciled results CSV](reports/12_BUSINESS_ANSWERS_FINAL.csv)
 - **Acceptance status:** [M1–M7 and bonus status](FINAL_SUBMISSION_STATUS.md)
 
-The GitHub Pages URL is listed for convenience, not represented as a currently verified working route. During the presentation review, the page displayed stale report links and its CFO PDF route returned 404. M5 remains partial: the filters and views are implemented, but the complete 16-view, combined-filter, empty-state, drill-down and download browser pass has not been completed.
+The Pages report and PDF routes were rechecked after the latest deployment and loaded. M5 remains partial: the filters and views are implemented, but the complete 16-view, combined-filter, empty-state, drill-down and download browser pass has not been completed.
 
 ## Findings at a glance
 - Night contribution is **-₹21.52 per delivered order**, versus **₹97.17 by day**, under the documented cost allocation.
