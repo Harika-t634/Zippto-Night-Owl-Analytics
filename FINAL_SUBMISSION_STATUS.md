@@ -1,6 +1,6 @@
 # Final submission status
 
-Actual repository HEAD must be verified again immediately before the final commit.
+Final repository HEAD: `5979630a7700df23b7c708679bf81c9e5c24395c`.
 
 | Requirement | Status | Evidence | Remaining limitation |
 |---|---|---|---|
@@ -44,8 +44,9 @@ Actual repository HEAD must be verified again immediately before the final commi
 ## Public status
 - GitHub repository public.
 - CFO PDF GitHub page was previously opened.
-- Streamlit was observed operational and default KPIs plus public city/hour combined filter were verified.
-- GitHub Pages public report is now reachable and the CFO memo PDF URL serves valid PDF bytes.
+- Streamlit public app was observed operational with default 173,726 delivered orders and ₹97,003,805 GMV.
+- City and city+00-03 public filter values were previously observed.
+- GitHub Pages public report status remains separately unverified if the browser cannot reach the site; the GitHub CFO PDF route remains the verified report route.
 
 ## Key analytical decisions
 - Night: 00:00–03:59 IST.
