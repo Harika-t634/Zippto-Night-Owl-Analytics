@@ -57,3 +57,6 @@ Use the supplied source-data archive locally; raw customer/order inputs are not 
 - `docs/`: dashboard guidance, AI judgment and public-report source files.
 
 See [the detailed report](reports/DETAILED_ANALYTICAL_REPORT.pdf), [AI judgment](docs/AI_JUDGMENT.md), [dashboard checklist](docs/DASHBOARD_FUNCTIONALITY_CHECKLIST.md) and [final status](FINAL_SUBMISSION_STATUS.md) for methods, evidence and limitations.
+
+## Interview walkthrough
+For the complete beginner-friendly explanation of data cleaning, margin, experiment, forecasting and dashboard behavior, see [the project walkthrough](docs/PROJECT_WALKTHROUGH.md).
